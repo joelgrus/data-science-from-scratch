@@ -61,12 +61,21 @@ def _median_even(xs: List[float]) -> float:
     return (sorted_xs[hi_midpoint - 1] + sorted_xs[hi_midpoint]) / 2
 
 def median(v: List[float]) -> float:
-    """Finds the 'middle-most' value of v"""
+    """Finds the middle value of v, or raises ValueError if v is empty."""
+    if not v:
+        raise ValueError("median requires at least one value")
     return _median_even(v) if len(v) % 2 == 0 else _median_odd(v)
 
 assert median([1, 10, 2, 9, 5]) == 5
 assert median([1, 9, 2, 10]) == (2 + 9) / 2
 
+
+try:
+    median([])
+except ValueError:
+    pass
+else:
+    raise AssertionError("median should reject an empty list")
 
 assert median(num_friends) == 6
 
